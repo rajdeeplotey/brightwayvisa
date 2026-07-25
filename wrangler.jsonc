@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "brightwayvisaconsultants",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2024-09-23",
+  // Required — the Resend SDK and the /api/assessment route use Node APIs
+  // (streams, crypto) that only work with this flag on. This is also why the
+  // project uses @opennextjs/cloudflare (Node runtime) rather than the older
+  // edge-only next-on-pages adapter.
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  }
+  // Custom domain — brightwayvisa.com is the client's LIVE WordPress site and
+  // is NOT a Cloudflare zone on this account, so it is intentionally left
+  // unattached; this Worker serves on its *.workers.dev URL only. To go live
+  // on the real domain later: (1) add brightwayvisa.com as a site in the
+  // Cloudflare dashboard on the proinnfilms account, (2) point its nameservers
+  // to Cloudflare, (3) once the zone is Active, uncomment below and redeploy.
+  // "routes": [
+  //   { "pattern": "brightwayvisa.com", "custom_domain": true },
+  //   { "pattern": "www.brightwayvisa.com", "custom_domain": true }
+  // ]
+}
