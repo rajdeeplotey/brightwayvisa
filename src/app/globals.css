@@ -1,0 +1,232 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 40% 99%;
+    --foreground: 218 55% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 218 55% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 218 55% 12%;
+
+    /* Navy authority for primary actions/headings */
+    --primary: 217 61% 19%;
+    --primary-foreground: 40 40% 98%;
+
+    /* Gold accent */
+    --accent: 41 65% 46%;
+    --accent-foreground: 218 55% 12%;
+
+    --muted: 214 32% 95%;
+    --muted-foreground: 215 22% 40%;
+
+    --success: 142 66% 34%;
+    --success-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 48%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 26% 88%;
+    --input: 214 26% 86%;
+    --ring: 41 65% 46%;
+
+    --radius: 0.9rem;
+  }
+
+  .dark {
+    --background: 219 54% 7%;
+    --foreground: 210 30% 92%;
+
+    --card: 218 42% 11%;
+    --card-foreground: 210 30% 92%;
+
+    --popover: 218 44% 11%;
+    --popover-foreground: 210 30% 92%;
+
+    --primary: 213 65% 66%;
+    --primary-foreground: 218 55% 10%;
+
+    --accent: 41 68% 53%;
+    --accent-foreground: 218 55% 8%;
+
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 22% 68%;
+
+    --success: 142 60% 48%;
+    --success-foreground: 218 55% 8%;
+
+    --destructive: 0 62% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 217 30% 21%;
+    --input: 217 30% 24%;
+    --ring: 41 68% 53%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+  /* Headings ride the serif display face with optical sizing on. */
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: theme("fontFamily.display");
+    font-optical-sizing: auto;
+    font-weight: 560;
+  }
+  /* Tabular, lining figures for stats, prices, phone numbers. */
+  .tnum {
+    font-feature-settings: "tnum" 1, "lnum" 1;
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  ::selection {
+    @apply bg-gold/25 text-navy-900;
+  }
+  .dark ::selection {
+    @apply bg-gold/30 text-white;
+  }
+  /* Consistent, visible keyboard focus (WCAG 2.4.7) */
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+  /* Honour reduced-motion everywhere: animation is decoration, never meaning. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer utilities {
+  /* Gold gradient text — used sparingly for brand emphasis. */
+  .text-gold-gradient {
+    background: linear-gradient(
+      100deg,
+      #855f18 0%,
+      #c8952b 40%,
+      #e0be5a 70%,
+      #c8952b 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+  /* Capped, comfortable reading measure for long-form prose. */
+  .prose-measure {
+    max-width: 66ch;
+  }
+  /* Subtle dotted grid for section backgrounds. */
+  .bg-dots {
+    background-image: radial-gradient(hsl(var(--border)) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+  .container-tight {
+    @apply container max-w-5xl;
+  }
+
+  /* Hero aurora — a slow, layered navy+gold light field. No image, no video. */
+  .bg-hero-aurora {
+    background:
+      radial-gradient(60% 55% at 12% 8%, rgba(200, 149, 43, 0.2), transparent 62%),
+      radial-gradient(55% 60% at 92% 12%, rgba(75, 102, 153, 0.38), transparent 60%),
+      radial-gradient(70% 70% at 78% 100%, rgba(200, 149, 43, 0.1), transparent 60%),
+      linear-gradient(180deg, #12284c 0%, #0d1e3a 55%, #081428 100%);
+  }
+  /* Fine film grain to kill banding on the dark gradient — data-URI, no request. */
+  .bg-grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.5;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Scroll-reveal. The hidden start-state is gated behind `.js` (set by an
+     inline script the moment JS runs), so no-JS users always see full
+     content — progressive enhancement, never a blank page. */
+  .reveal {
+    transition:
+      opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+  }
+  .js .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Keyframes owned here (not in the Tailwind config) so they are never
+   tree-shaken away when referenced from custom classes rather than
+   animate-* utilities. */
+@keyframes aurora {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(2%, -3%, 0) scale(1.08);
+  }
+}
+@keyframes draw-arc {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.hero-aurora-blob {
+  animation: aurora 18s ease-in-out infinite;
+}
+.arc-path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw-arc 2.4s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .js .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .hero-aurora-blob {
+    animation: none;
+  }
+  .arc-path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
