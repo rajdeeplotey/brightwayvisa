@@ -21,8 +21,9 @@ export const metadata: Metadata = {
 };
 
 const SOCIAL_ICON = { Facebook, Youtube, Instagram, Twitter } as const;
-const mapSrc =
-  "https://www.google.com/maps?q=Feroze+Gandhi+Market+Ludhiana+Punjab+India&output=embed";
+const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(
+  SITE.mapQuery
+)}&output=embed`;
 
 export default function ContactPage() {
   return (

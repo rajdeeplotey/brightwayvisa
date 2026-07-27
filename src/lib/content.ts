@@ -20,19 +20,35 @@ export const SITE = {
     { label: "+91 76190 76190", href: "tel:+917619076190" },
     { label: "+91 161 5050034", href: "tel:+911615050034" },
   ],
-  address: "SCO 21, 3rd floor Feroze Gandhi Market, Ludhiana, Punjab, India",
+  address:
+    "SCO 21, 3rd Floor, Adj. Federal Bank, Feroze Gandhi Market, Ludhiana, Punjab, India.",
   addressShort: "Feroze Gandhi Market, Ludhiana, Punjab",
+  mapQuery:
+    "Feroze Gandhi Market, Ludhiana, Punjab, India",
   announcement:
     "Reach out to us for Canada, U.S, U.K, Australia and Schengen countries’ various visas. We are your trusted partner in visa solutions.",
   hours: [
     { days: "Monday – Friday", time: "9:30 am – 5:30 pm" },
     { days: "Saturday", time: "10:00 am – 4:00 pm" },
   ],
+  facebookHref: "https://www.facebook.com/BVCludhiana/",
   social: [
-    { label: "Facebook", href: "https://www.facebook.com/", icon: "Facebook" },
-    { label: "YouTube", href: "https://www.youtube.com/", icon: "Youtube" },
-    { label: "Instagram", href: "https://www.instagram.com/", icon: "Instagram" },
-    { label: "Twitter", href: "https://twitter.com/", icon: "Twitter" },
+    {
+      label: "Facebook",
+      href: "https://www.facebook.com/BVCludhiana/",
+      icon: "Facebook",
+    },
+    {
+      label: "YouTube",
+      href: "https://www.youtube.com/bvcludhiana",
+      icon: "Youtube",
+    },
+    {
+      label: "Instagram",
+      href: "https://www.instagram.com/bvcludhiana/",
+      icon: "Instagram",
+    },
+    { label: "Twitter", href: "https://twitter.com/VisaBrightway", icon: "Twitter" },
   ],
   director: { name: "Adv. Vikas Kumar", role: "Director" },
 } as const;
@@ -68,7 +84,7 @@ export const HERO = {
   eyebrow: "Top-rated visa consultants in India",
   titleLead: "Welcome to",
   titleAccent: "Brightway Visa",
-  titleTail: "Consultant",
+  titleTail: "Consultants Pvt. Ltd.",
   body: "The best study visa consultants in Ludhiana. Your gateway to seamless immigration solution. We pride ourselves on offering the best visa consulting services tailored to your needs.",
   primaryCta: "Free Assessment",
   secondaryCta: "Book Your Free Consultancy",

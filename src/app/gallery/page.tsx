@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { BadgeCheck, Stamp } from "lucide-react";
-import { GALLERY, DESTINATIONS } from "@/lib/content";
+import { BadgeCheck, Stamp, Facebook, ArrowUpRight } from "lucide-react";
+import { GALLERY, DESTINATIONS, SITE } from "@/lib/content";
 import { Reveal } from "@/components/ui/reveal";
+import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/sections/page-header";
 import { CtaBand } from "@/components/sections/cta-band";
 
@@ -10,13 +11,15 @@ export const metadata: Metadata = {
   description: GALLERY.intro,
 };
 
+// Labels align with the DESTINATIONS order in content.ts
+// (Canada, Australia, United Kingdom, U.S.A, Europe, New Zealand).
 const VISA_TYPES = [
-  "Study Visa",
-  "Work Permit",
-  "Permanent Residency",
-  "Visitor Visa",
-  "Spouse Visa",
   "Super Visa",
+  "Permanent Residency",
+  "Student Spouse Visa",
+  "Study Abroad",
+  "Visitor Visa",
+  "Study Abroad",
 ];
 
 export default function GalleryPage() {
@@ -65,6 +68,35 @@ export default function GalleryPage() {
             </Reveal>
           ))}
         </div>
+
+        {/* Facebook — where the real photos & success stories live */}
+        <Reveal
+          delay={120}
+          className="mt-12 flex flex-col items-center gap-5 rounded-2xl border border-border bg-card p-8 text-center shadow-card sm:flex-row sm:justify-between sm:text-left"
+        >
+          <div className="flex items-center gap-4">
+            <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#1877F2]/12 text-[#1877F2]">
+              <Facebook className="h-6 w-6" />
+            </span>
+            <div>
+              <h2 className="text-h3 text-foreground">See more on Facebook</h2>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Fresh visa approvals and student send-offs are posted to our
+                official page.
+              </p>
+            </div>
+          </div>
+          <Button asChild variant="primary" className="shrink-0">
+            <a
+              href={SITE.facebookHref}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Visit our Facebook page{" "}
+              <ArrowUpRight className="h-4 w-4" />
+            </a>
+          </Button>
+        </Reveal>
       </section>
 
       {/* Success-story narrative blocks */}
