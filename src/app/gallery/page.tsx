@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function GalleryPage() {
   return (
     <section className="container flex min-h-[75vh] items-start justify-center py-14 sm:py-20">
-      <FacebookEmbed height={860} />
+      <FacebookEmbed height={820} maxWidth={820} />
     </section>
   );
 }
