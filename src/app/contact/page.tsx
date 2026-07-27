@@ -8,6 +8,7 @@ import {
   Youtube,
   Instagram,
   Twitter,
+  ArrowUpRight,
 } from "lucide-react";
 import { CONTACT, SITE } from "@/lib/content";
 import { Reveal } from "@/components/ui/reveal";
@@ -122,6 +123,20 @@ export default function ContactPage() {
                 referrerPolicy="no-referrer-when-downgrade"
                 className="h-64 w-full grayscale-[0.2] dark:opacity-90"
               />
+              <a
+                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                  SITE.mapQuery
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between gap-2 border-t border-border bg-card px-4 py-3 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+              >
+                <span className="inline-flex items-center gap-2">
+                  <MapPin className="h-4 w-4 text-gold-600 dark:text-gold-300" />
+                  Open in Google Maps
+                </span>
+                <ArrowUpRight className="h-4 w-4 text-muted-foreground" />
+              </a>
             </Reveal>
           </div>
 

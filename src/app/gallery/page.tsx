@@ -4,6 +4,7 @@ import { GALLERY, DESTINATIONS, SITE } from "@/lib/content";
 import { Reveal } from "@/components/ui/reveal";
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/sections/page-header";
+import { FacebookEmbed } from "@/components/sections/facebook-embed";
 import { CtaBand } from "@/components/sections/cta-band";
 
 export const metadata: Metadata = {
@@ -69,34 +70,35 @@ export default function GalleryPage() {
           ))}
         </div>
 
-        {/* Facebook — where the real photos & success stories live */}
-        <Reveal
-          delay={120}
-          className="mt-12 flex flex-col items-center gap-5 rounded-2xl border border-border bg-card p-8 text-center shadow-card sm:flex-row sm:justify-between sm:text-left"
-        >
-          <div className="flex items-center gap-4">
-            <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#1877F2]/12 text-[#1877F2]">
-              <Facebook className="h-6 w-6" />
+        {/* Live Facebook feed — real photos & success stories */}
+        <div className="mt-16 grid items-center gap-10 lg:grid-cols-2">
+          <Reveal>
+            <span className="inline-flex items-center gap-2 rounded-full bg-[#1877F2]/10 px-3 py-1.5 text-overline font-semibold uppercase text-[#1877F2]">
+              <Facebook className="h-3.5 w-3.5" /> On Facebook
             </span>
-            <div>
-              <h2 className="text-h3 text-foreground">See more on Facebook</h2>
-              <p className="mt-1 text-sm text-muted-foreground">
-                Fresh visa approvals and student send-offs are posted to our
-                official page.
-              </p>
-            </div>
-          </div>
-          <Button asChild variant="primary" className="shrink-0">
-            <a
-              href={SITE.facebookHref}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Visit our Facebook page{" "}
-              <ArrowUpRight className="h-4 w-4" />
-            </a>
-          </Button>
-        </Reveal>
+            <h2 className="mt-4 text-h2 text-balance">
+              Follow our journey, live
+            </h2>
+            <p className="prose-measure mt-4 text-lead text-muted-foreground">
+              Fresh visa approvals, student send-offs and travel updates are
+              posted to our official page. Here is our latest, straight from
+              Facebook.
+            </p>
+            <Button asChild variant="primary" className="mt-6">
+              <a
+                href={SITE.facebookHref}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Visit our Facebook page <ArrowUpRight className="h-4 w-4" />
+              </a>
+            </Button>
+          </Reveal>
+
+          <Reveal delay={120} className="lg:justify-self-end">
+            <FacebookEmbed height={640} />
+          </Reveal>
+        </div>
       </section>
 
       {/* Success-story narrative blocks */}

@@ -24,7 +24,7 @@ export const SITE = {
     "SCO 21, 3rd Floor, Adj. Federal Bank, Feroze Gandhi Market, Ludhiana, Punjab, India.",
   addressShort: "Feroze Gandhi Market, Ludhiana, Punjab",
   mapQuery:
-    "Feroze Gandhi Market, Ludhiana, Punjab, India",
+    "Brightway Visa Consultants, Feroze Gandhi Market, Ludhiana, Punjab",
   announcement:
     "Reach out to us for Canada, U.S, U.K, Australia and Schengen countries’ various visas. We are your trusted partner in visa solutions.",
   hours: [
