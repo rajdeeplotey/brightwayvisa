@@ -22,9 +22,10 @@ export const metadata: Metadata = {
 };
 
 const SOCIAL_ICON = { Facebook, Youtube, Instagram, Twitter } as const;
-const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(
+// iwloc=near opens the business info-window (their listing card), z sets zoom.
+const mapSrc = `https://maps.google.com/maps?q=${encodeURIComponent(
   SITE.mapQuery
-)}&output=embed`;
+)}&t=m&z=16&iwloc=near&output=embed`;
 
 export default function ContactPage() {
   return (
