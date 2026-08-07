@@ -11,6 +11,17 @@
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"
+  },
+  // Non-secret config for the Free Assessment lead form. The RESEND_API_KEY
+  // is set separately as a SECRET (never in this file):
+  //   npx wrangler secret put RESEND_API_KEY
+  // RESEND_FROM_EMAIL must be a Resend-verified sender. onboarding@resend.dev
+  // works for testing but only delivers to your Resend account's own email —
+  // switch to an address on a verified domain (e.g. hello@brightwayvisa.com)
+  // for real lead delivery.
+  "vars": {
+    "ASSESSMENT_TO_EMAIL": "info@brightwayvisa.com",
+    "RESEND_FROM_EMAIL": "Brightway Visa <onboarding@resend.dev>"
   }
   // Custom domain — brightwayvisa.com is the client's LIVE WordPress site and
   // is NOT a Cloudflare zone on this account, so it is intentionally left
