@@ -19,8 +19,13 @@
   // works for testing but only delivers to your Resend account's own email —
   // switch to an address on a verified domain (e.g. hello@brightwayvisa.com)
   // for real lead delivery.
+  // INTERIM: leads route to the Resend account's own inbox
+  // (brightwayworld@gmail.com), the only recipient the onboarding@resend.dev
+  // sender is allowed to deliver to. After verifying brightwayvisa.com at
+  // resend.com/domains, switch RESEND_FROM_EMAIL to an @brightwayvisa.com
+  // sender and ASSESSMENT_TO_EMAIL to info@brightwayvisa.com, then redeploy.
   "vars": {
-    "ASSESSMENT_TO_EMAIL": "info@brightwayvisa.com",
+    "ASSESSMENT_TO_EMAIL": "brightwayworld@gmail.com",
     "RESEND_FROM_EMAIL": "Brightway Visa <onboarding@resend.dev>"
   }
   // Custom domain — brightwayvisa.com is the client's LIVE WordPress site and
