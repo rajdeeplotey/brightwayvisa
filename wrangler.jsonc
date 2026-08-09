@@ -21,15 +21,12 @@
   // works for testing but only delivers to your Resend account's own email —
   // switch to an address on a verified domain (e.g. hello@brightwayvisa.com)
   // for real lead delivery.
-  // INTERIM: this Worker's RESEND_API_KEY belongs to the Resend account under
-  // proinnfilms@gmail.com, and the onboarding@resend.dev sender may only
-  // deliver to that account's own address — so leads route there for now.
-  // After verifying brightwayvisa.com at resend.com/domains, switch
-  // RESEND_FROM_EMAIL to an @brightwayvisa.com sender and ASSESSMENT_TO_EMAIL
-  // to info@brightwayvisa.com, then redeploy.
+  // brightwayvisa.com is verified in Resend (2026-08-09, DKIM + send MX/SPF
+  // via Cloudflare auto-configure), so leads now send from the branded
+  // address straight to the office inbox.
   "vars": {
-    "ASSESSMENT_TO_EMAIL": "proinnfilms@gmail.com",
-    "RESEND_FROM_EMAIL": "Brightway Visa <onboarding@resend.dev>"
+    "ASSESSMENT_TO_EMAIL": "info@brightwayvisa.com",
+    "RESEND_FROM_EMAIL": "Brightway Visa <hello@brightwayvisa.com>"
   },
   // Serve the Worker via zone routes on the apex + www. Routes ride the
   // EXISTING proxied (orange) DNS records, so no record deletion is needed —
