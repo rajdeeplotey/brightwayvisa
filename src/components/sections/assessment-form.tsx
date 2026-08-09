@@ -1,8 +1,15 @@
 "use client";
 
 import * as React from "react";
-import { CheckCircle2, Loader2, Send, AlertCircle } from "lucide-react";
+import {
+  CheckCircle2,
+  Loader2,
+  Send,
+  AlertCircle,
+  ChevronDown,
+} from "lucide-react";
 import { FORM_COUNTRIES } from "@/lib/content";
+import { VISA_CATEGORIES } from "@/lib/visa-data";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 
@@ -134,23 +141,48 @@ export function AssessmentForm({
             placeholder="you@example.com"
           />
         </Field>
-        <Field id="country" label="Select your Country" required>
-          <select
-            id="country"
-            name="country"
-            required
-            defaultValue=""
-            className={cn(fieldBase, "appearance-none bg-none")}
-          >
-            <option value="" disabled>
-              Choose a destination…
-            </option>
-            {FORM_COUNTRIES.map((c) => (
-              <option key={c} value={c}>
-                {c}
+        <Field id="service" label="Service interested in" required>
+          <SelectWrap>
+            <select
+              id="service"
+              name="service"
+              required
+              defaultValue=""
+              className={cn(fieldBase, "appearance-none bg-none pr-10")}
+            >
+              <option value="" disabled>
+                Choose a service…
               </option>
-            ))}
-          </select>
+              {VISA_CATEGORIES.map((c) => (
+                <option key={c.slug} value={c.title}>
+                  {c.title}
+                </option>
+              ))}
+              <option value="Not sure — need guidance">
+                Not sure — need guidance
+              </option>
+            </select>
+          </SelectWrap>
+        </Field>
+        <Field id="country" label="Select your Country" required>
+          <SelectWrap>
+            <select
+              id="country"
+              name="country"
+              required
+              defaultValue=""
+              className={cn(fieldBase, "appearance-none bg-none pr-10")}
+            >
+              <option value="" disabled>
+                Choose a destination…
+              </option>
+              {FORM_COUNTRIES.map((c) => (
+                <option key={c} value={c}>
+                  {c}
+                </option>
+              ))}
+            </select>
+          </SelectWrap>
         </Field>
         <Field id="details" label="Additional Details" required>
           <textarea
@@ -207,6 +239,17 @@ function Field({
         ) : null}
       </label>
       {children}
+    </div>
+  );
+}
+
+// Wraps a native <select> to add a chevron affordance (the selects use
+// appearance-none, which strips the browser's default arrow).
+function SelectWrap({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="relative">
+      {children}
+      <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
     </div>
   );
 }

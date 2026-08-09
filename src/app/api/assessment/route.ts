@@ -13,6 +13,7 @@ const schema = z.object({
   name: z.string().trim().min(1, "Name is required").max(120),
   phone: z.string().trim().min(5, "A valid phone number is required").max(40),
   email: z.string().trim().email("A valid email is required").max(160),
+  service: z.string().trim().min(1, "Please select a service").max(80),
   country: z.string().trim().min(1, "Please select a country").max(60),
   details: z.string().trim().min(1, "Please add a few details").max(3000),
 });
@@ -48,7 +49,7 @@ export async function POST(request: Request) {
     );
   }
 
-  const { name, phone, email, country, details } = parsed.data;
+  const { name, phone, email, service, country, details } = parsed.data;
   const resend = getResendClient();
 
   // Demo-mode: no key configured → accept the lead so the form never
@@ -57,6 +58,7 @@ export async function POST(request: Request) {
     console.info("[assessment] demo-mode lead (Resend not configured):", {
       name,
       email,
+      service,
       country,
     });
     return NextResponse.json({ ok: true, demo: true });
@@ -66,6 +68,7 @@ export async function POST(request: Request) {
     ["Name", name],
     ["Phone", phone],
     ["Email", email],
+    ["Service", service],
     ["Destination", country],
     ["Details", details],
   ];
@@ -90,7 +93,7 @@ export async function POST(request: Request) {
       from: LEAD_FROM_EMAIL,
       to: LEAD_TO_EMAIL,
       replyTo: email,
-      subject: `Free Assessment — ${name} (${country})`,
+      subject: `Free Assessment — ${name} · ${service} (${country})`,
       html,
     });
     if (error) {
