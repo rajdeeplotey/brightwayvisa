@@ -173,14 +173,16 @@ export const SERVICES_INCLUDE = [
 
 // Home-page intro prose (verbatim).
 export const HOME_INTRO = [
-  "We guide our clients through the legal requirements and documentation needed to get work permits, permanent residency, visitor visa or study visa with Best Immigration Consultants. We have a great record of providing visas in all over Punjab and specially these cities Ludhiana, Amritsar, Jalandhar, Patiala, or Mohali. Till now, we have served thousands of visas overseas for education and immigration with best Visa Consultant in Ludhiana.",
+  "We guide our clients through the legal requirements and documentation needed to get work permits, permanent residency, visitor visa or study visa with Best Immigration Consultants. We have a great record of providing visas in all over Punjab and specially in Ludhiana. Till now, we have served thousands of visas overseas for education and immigration with best Visa Consultant in Ludhiana.",
   "Our main goal is to offer stress-free services to our clients of visas in Best Immigration Consultants in india. We provide expert guidance, anytime support, and ensure that our client’s immigration goals are achieved.",
 ] as const;
 
 export const WHY_BRIGHTWAY = {
   heading: "Why Brightway Visa Consultants?",
   body: "There are multiple reasons to cater you in fulfilling your dream of studying abroad with Best Visa Consultants in Ludhiana. Therefore; Brightway visa consultants come up excellent guidance to youngsters in matter of Study, Work or moving abroad. We determine to value and your efforts, time and money which make you sure that you are at right place for working system is memorable.",
-  agencyLabel: "Immigration and Visa Solutions Agency",
+  // Shown under Adv. Vikas Kumar on the home director card (client request
+  // 2026-08-10: company name here, not the generic agency descriptor).
+  agencyLabel: "Brightway Visa Consultants Pvt. Ltd",
   directorQuote:
     "We the Best Visa Consultants in Ludhiana, believe in empowering individuals to achieve their dreams of global mobility. Our customer-centric approach, combined with a wealth of industry knowledge, sets us apart as a reliable partner in your journey toward international opportunities.",
 } as const;
@@ -202,7 +204,7 @@ export const ABOUT = {
   whyChoose: {
     heading: "Why Choose Brightway Consultant?",
     body: [
-      "We guide our clients through the legal requirements and documentation needed to get work permits, permanent residency, visitor visa or study visa with Best Immigration Consultants. We have a great record of providing visas in all over Punjab and specially these cities Ludhiana, Amritsar, Jalandhar, Patiala, or Mohali. Till now, we have served thousands of visas overseas for education and immigration with best Visa Consultant in Ludhiana.",
+      "We guide our clients through the legal requirements and documentation needed to get work permits, permanent residency, visitor visa or study visa with Best Immigration Consultants. We have a great record of providing visas in all over Punjab and specially in Ludhiana. Till now, we have served thousands of visas overseas for education and immigration with best Visa Consultant in Ludhiana.",
       "Our main goal is to offer stress-free services to our clients of visas in Best Immigration Consultants in india. We provide expert guidance, anytime support, and ensure that our client’s immigration goals are achieved.",
       "Our experienced consultant’s will give you the best knowledge of all types of visa. When you enter Best Immigration Consultants in Ludhiana and Punjab your dream of settling and building a career abroad comes true with the Best UK Study Visa Consultants in Ludhiana.",
     ],

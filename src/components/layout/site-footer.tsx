@@ -129,7 +129,7 @@ export function SiteFooter() {
           <p>
             © {new Date().getFullYear()} {SITE.legalName}. All rights reserved.
           </p>
-          <p>Ludhiana · Amritsar · Jalandhar · Patiala · Mohali</p>
+          <p>Ludhiana · Punjab · India</p>
         </div>
       </div>
     </footer>
