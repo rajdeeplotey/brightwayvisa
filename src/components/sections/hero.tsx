@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Plane, ShieldCheck, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { HERO, DESTINATIONS, WHY_STATS } from "@/lib/content";
+import { CoverScene } from "@/components/season/cover-scene";
 
 // Destination nodes placed on the route-map SVG (viewBox 0 0 520 480).
 // Arcs are drawn from the Ludhiana origin out to each — the signature moment.
@@ -211,6 +212,8 @@ export function Hero() {
           </div>
         </div>
       </div>
+
+      <CoverScene />
     </section>
   );
 }
