@@ -4,6 +4,7 @@ import { Inter, Fraunces } from "next/font/google";
 import { SITE } from "@/lib/content";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
+import { BeforeFooter } from "@/components/season/before-footer";
 import { seasonScript } from "@/lib/season";
 import "./globals.css";
 import "@/components/season/season.css";
@@ -107,6 +108,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </a>
         <SiteHeader />
         <main id="main">{children}</main>
+        <BeforeFooter />
         <SiteFooter />
       </body>
     </html>

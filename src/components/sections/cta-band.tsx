@@ -12,7 +12,7 @@ export function CtaBand({
   body?: string;
 }) {
   return (
-    <section className="container py-20 sm:py-24">
+    <section data-cta-band className="container py-20 sm:py-24">
       <Reveal className="relative overflow-hidden rounded-[1.75rem] border border-gold/20 bg-navy-800 px-6 py-14 text-center text-white shadow-lift sm:px-12">
         <div
           aria-hidden
