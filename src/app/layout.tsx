@@ -4,7 +4,9 @@ import { Inter, Fraunces } from "next/font/google";
 import { SITE } from "@/lib/content";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
+import { seasonScript } from "@/lib/season";
 import "./globals.css";
+import "@/components/season/season.css";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -84,6 +86,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           }}
         />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        {seasonScript ? (
+          <script dangerouslySetInnerHTML={{ __html: seasonScript }} />
+        ) : null}
       </head>
       <body className="min-h-screen bg-background font-sans">
         <noscript>
