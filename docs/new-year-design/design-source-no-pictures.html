@@ -1,0 +1,184 @@
+<title>Brightway festive touches</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500;1,9..144,600&display=swap">
+<style>
+  :root { --bg: #F6F4EF; --ink: #101B2E; --mut: #5b6675; --line: #e3dfd5; --navy: #0C1C37; --gold: #C7A136; --goldt: #E2BD55; --red: #C5161F }
+  body { background: var(--bg); color: var(--ink); font: 14px/1.5 Inter, system-ui, sans-serif }
+  .wrap { max-width: 1780px; margin: 0 auto; padding-block: 22px 40px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+  .pt { margin: 0 0 6px; font: 600 22px Inter, sans-serif; text-wrap: balance } .sub0 { margin: 0 0 18px; max-width: 86ch; color: var(--mut) }
+  .cols { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 22px; align-items: start } .ctl, .pv { min-width: 0 } .pv { position: sticky; top: 12px }
+  @media (max-width: 900px) { .cols { grid-template-columns: minmax(0, 1fr) } .pv { position: static } }
+  .lab { margin: 13px 0 5px; font: 600 10.5px Inter, sans-serif; letter-spacing: .13em; text-transform: uppercase; color: #7b8794 } .lab:first-child { margin-top: 0 }
+  .opts { display: grid; gap: 5px } .opts.two { grid-template-columns: 1fr 1fr }
+  .opts button, .play { min-height: 34px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); font: 500 12.5px/1.3 Inter, sans-serif; text-align: left; cursor: pointer }
+  .opts button[aria-pressed="true"] { border-color: var(--navy); background: var(--navy); color: #fff } .opts button:focus-visible, .play:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px }
+  .pick { display: inline-block; margin-left: 5px; padding: 0 6px; border-radius: 99px; background: #F3D36B; color: #3a2a00; font-size: 9.5px; font-weight: 600; vertical-align: 1px }
+  .play { width: 100%; margin-top: 6px; border-color: #E4C766; background: #FFF8E0; font-weight: 600; text-align: center }
+  .box { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line) }
+  .say { margin: 0 0 10px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: #fff; font-size: 13px } .say b { color: var(--navy); font-weight: 600 }
+  .stage { border: 1px solid var(--line); border-radius: 16px; background: #0b1424; overflow: hidden } .cap0 { margin: 8px 2px 0; font-size: 12px; color: var(--mut) }
+  .mine { margin-top: 14px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: #fff } .mine h2 { margin: 0 0 6px; font: 600 13px Inter, sans-serif } .mine ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2px 22px; font-size: 12.5px } .mine li { min-width: 0 } .mine li b { font-weight: 600; color: var(--navy) } .mine li.no { color: #8b949e }
+  /* ===== the site: real frames (1918 x 994) with a thin layer on top ===== */
+  .site { position: relative; width: 1918px; height: 994px; transform-origin: 0 0; overflow: hidden; font-family: Inter, system-ui, sans-serif; color: #fff }
+  .site > img.base { display: block; width: 1918px; height: 994px; max-width: none } .ly { position: absolute } .pg { left: 0; top: 0; width: 1904px; height: 994px; overflow: hidden; pointer-events: none }
+  /* thin top bar */
+  .bar { left: 0; top: 0; width: 1904px; height: 38px; background: linear-gradient(90deg, #8E0D16 0%, #BE151E 26%, #D01B25 50%, #BE151E 74%, #8E0D16 100%); box-shadow: inset 0 -1px 0 rgba(255,224,138,.75), 0 2px 10px rgba(60,0,8,.4) }
+  .bar.green { background: linear-gradient(90deg, #072E20 0%, #0C4A34 26%, #116042 50%, #0C4A34 74%, #072E20 100%); box-shadow: inset 0 -1px 0 rgba(255,224,138,.75), 0 2px 10px rgba(0,26,16,.4) }
+  .bar.navy { background: #0C1C37; box-shadow: inset 0 -1px 0 rgba(226,189,85,.55) }
+  .bar img { position: absolute; top: 0; max-width: none; height: 38px } .bar .mr { left: 1200px; width: 340px } .bar .ml { left: 366px; width: 830px; opacity: 0 }
+  .greet { left: 376px; top: 10px; height: 20px; display: flex; align-items: center; gap: 10px; font-size: 13px; line-height: 20px; white-space: nowrap }
+  .greet b { font-weight: 600; color: #FFE9A8 } .greet b.w { color: #fff } .bar.navy ~ .greet b.w { color: #F3D98C } .bar.navy ~ .greet b { color: #dfe6f1 } .greet i { width: 4px; height: 4px; border-radius: 50%; background: #FFE9A8 }
+  .turn .greet { animation: tA 12s ease-in-out infinite } .turn .bar .ml { animation: tB 12s ease-in-out infinite }
+  @keyframes tA { 0%, 52% { opacity: 1 } 57%, 95% { opacity: 0 } 100% { opacity: 1 } } @keyframes tB { 0%, 52% { opacity: 0 } 57%, 95% { opacity: 1 } 100% { opacity: 0 } }
+  .hh { position: relative; display: inline-block } .hat { position: absolute; left: -8px; top: -8px; width: 16px; height: 13.5px; transform: rotate(-14deg); filter: drop-shadow(0 1px 1.5px rgba(40,0,6,.55)); pointer-events: none }
+  .lhat { width: 22px; height: 19px; transform: rotate(-16deg); filter: drop-shadow(0 1px 1.5px rgba(0,0,0,.5)) } .whh { width: 50px; height: 43px; transform: rotate(-15deg); filter: drop-shadow(0 2px 3px rgba(0,0,0,.45)) }
+  /* Santa in the bar */
+  .sclip { left: 0; top: 0; width: 1904px; height: 38px; pointer-events: none; overflow: hidden } .santa { position: absolute; left: 0; top: 5px; width: 106px; height: 28px; transform: translateX(-300px); pointer-events: none; will-change: transform }
+  .santa svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 1px 1.5px rgba(30,0,6,.5)); animation: sbob .55s ease-in-out infinite alternate }
+  .santa .la, .santa .lb { transform-box: fill-box; transform-origin: 50% 0; animation: slegA .3s ease-in-out infinite alternate } .santa .lb { animation-name: slegB }
+  @keyframes sfly { from { transform: translateX(var(--from)) } to { transform: translateX(var(--to)) } } @keyframes sbob { from { transform: translateY(-1.2px) } to { transform: translateY(1.2px) } }
+  @keyframes slegA { from { transform: rotate(-24deg) } to { transform: rotate(24deg) } } @keyframes slegB { from { transform: rotate(24deg) } to { transform: rotate(-24deg) } }
+  .santa.still svg, .santa.still .la, .santa.still .lb { animation: none }
+  .snc { left: 0; top: 104px; width: 1904px; height: 890px; pointer-events: none }
+  /* the New Year chip beside the site's own chip */
+  .chip { left: 745px; top: 219px; height: 24px; padding: 0 14px 0 12px; display: flex; align-items: center; gap: 8px; border: 1px solid rgba(226,189,85,.55); border-radius: 99px; background: rgba(199,161,54,.14); color: #F0D485; font-size: 11.5px; font-weight: 700; letter-spacing: .16em; white-space: nowrap; box-sizing: border-box } .chip::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #E2BD55 }
+  /* snow caps and holly */
+  .caps { left: 0; top: 0; width: 1918px; height: 994px; overflow: visible; filter: drop-shadow(0 0 2px rgba(120,160,210,.35)) drop-shadow(0 2px 2.5px rgba(0,0,0,.35)) } .caps path { fill: url(#sg) }
+  .holly { overflow: visible; filter: drop-shadow(0 1px 1px rgba(0,0,0,.35)) }
+  /* greeting card in the empty sixth place */
+  .gc { left: 1160px; top: 527px; width: 368px; height: 336px; box-sizing: border-box; padding: 25px; border: 1px solid #263144; border-radius: 14px; background: #101926; overflow: hidden }
+  .gc .ic { width: 47px; height: 47px; display: grid; place-items: center; border: 1px solid #263144; border-radius: 12px; background: #0f1825 } .gc .ic .holly { position: static }
+  .gc h4 { margin: 19px 0 0; font: 600 22px/1.22 Fraunces, 'Playfair Display', Georgia, serif; color: #E6ECF7; letter-spacing: -.01em } .gc .sb { margin-top: 5px; font-size: 13.5px; font-weight: 600; color: var(--goldt) } .gc p { margin: 10px 0 0; font-size: 14px; line-height: 23px; color: #A0A8BC }
+  .gc .lk { position: absolute; left: 25px; bottom: 24px; font-size: 14px; font-weight: 600; color: var(--goldt) }
+  .gc.red { border-color: rgba(255,224,138,.5); background: linear-gradient(150deg, #8E0D16 0%, #BE151E 55%, #D01B25 100%) } .gc.red .ic { border-color: rgba(255,255,255,.3); background: rgba(255,255,255,.1) } .gc.red h4 { color: #fff } .gc.red .sb, .gc.red .lk { color: #FFE9A8 } .gc.red p { color: rgba(255,255,255,.88) }
+  .gc .dots i { position: absolute; border-radius: 50%; background: rgba(255,255,255,.07) } .gc.red .dots i { background: rgba(255,255,255,.16) }
+  /* before the footer */
+  .gl { left: 0; width: 1904px; top: 446px; height: 46px; display: flex; align-items: center; justify-content: center; gap: 18px; color: #DCE3EE; font-size: 15.5px; font-weight: 500; white-space: nowrap } .gl em { margin-right: 4px; font: italic 600 24px/1 Fraunces, 'Playfair Display', Georgia, serif; color: #F0D485 } .gl s { width: 150px; height: 1px; background: linear-gradient(90deg, transparent, rgba(226,189,85,.55)) } .gl s + * ~ s { background: linear-gradient(270deg, transparent, rgba(226,189,85,.55)) } .gl .holly { position: static }
+</style>
+<div class="wrap">
+  <h1 class="pt">Brightway Visa: New Year 2027, in small festive touches</h1>
+  <p class="sub0">Your website stays as it is. Each place gets one small festive touch, drawn here on frames from your own recording. This page now opens on your final choices, marked "final". The other buttons are the older options.</p>
+  <div class="cols">
+    <div class="ctl">
+      <div class="lab">Place on the site</div>
+      <div class="opts" id="ow"><button data-v="top">1 · Top of the home page</button><button data-v="serv">2 · Service cards</button><button data-v="foot">3 · Before the footer</button></div>
+      <div id="dyn"></div>
+      <div class="box">
+        <div class="lab">Compare</div>
+        <div class="opts two" id="oz"><button data-v="on">With the season</button><button data-v="off">Without</button></div>
+        <div class="lab">Size of this preview</div>
+        <div class="opts two" id="ov"><button data-v="fit">Fit my screen</button><button data-v="real">Real size</button></div>
+        <button class="play" id="again" type="button">Play the opening again</button>
+        <button class="play" id="sagain" type="button">Send Santa again</button>
+        <button class="play" id="reset" type="button">Back to the final choices</button>
+      </div>
+    </div>
+    <div class="pv">
+      <p class="say" id="say"></p>
+      <div class="stage" id="stage"><div class="site" id="site"></div></div>
+      <p class="cap0">These are frames from your recording of 26 December, with only the festive touch drawn on top. Press "Play the opening again" to see the fireworks and "Send Santa again" to see Santa.</p>
+      <div class="mine"><h2>What is switched on now</h2><ul id="mine"></ul></div>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var I = { /* the pictures are left out of this copy; open index.html to see the design */ };
+  var PICK = { bar: 'red', words: 'n1', turn: 'swap', hat: 'greet', santa: 'once', snow: 'fall', fw: 'once', chip: 'none', card: 'same', caps: 'snow', foot: 'both' };
+  var S = { w: 'top', z: 'on', v: 'fit', mode: 'dark' }; for (var k0 in PICK) S[k0] = PICK[k0];
+  var RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function $(id) { return document.getElementById(id); } function rnd(a, b) { return a + Math.random() * (b - a); }
+  var GREET = { n1: ['Happy New Year 2027', 'from all of us at Brightway'], n2: ['Wishing you a bright 2027', 'Happy New Year from all of us at Brightway'], n3: ['Season’s Greetings &amp; Happy New Year 2027', 'from all of us at Brightway'], n4: ['Happy Holidays &amp; Happy New Year 2027', 'from all of us at Brightway'], n5: ['Welcome 2027', 'new year, new beginnings'], n6: ['Happy New Year 2027', 'make this your year to go abroad'], n7: ['Cheers to 2027', 'wishing you and your family a Happy New Year'], n8: ['New year, new destination', 'Happy New Year 2027 from Brightway'], x: ['Merry Christmas &amp; Happy New Year 2027', 'from all of us at Brightway'] };
+  var WORDS = Object.keys(GREET).map(function (k) { return [k, GREET[k][0] + ' · ' + GREET[k][1] + (k === 'x' ? ' (the earlier one)' : '')]; });
+  function cap(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
+  var CTL = {
+    top: [['Thin top bar', 'bar', [['red', 'Christmas red with a gold line'], ['green', 'Pine green with a gold line'], ['navy', 'Keep your navy bar, gold greeting']]],
+      ['Greeting words', 'words', WORDS],
+      ['Your own line in the bar', 'turn', [['swap', 'The greeting takes its place for the season'], ['turn', 'The greeting and your line take turns']]],
+      ['Santa hat', 'hat', [['greet', 'On the greeting'], ['logo', 'On the logo'], ['head', 'On the "W" of Welcome'], ['none', 'No hat']]],
+      ['Santa in the bar', 'santa', [['rep', 'Flies across, then again every half minute'], ['once', 'Flies across once'], ['none', 'No Santa']]],
+      ['Snow on the cover', 'snow', [['settle', 'Falls and settles'], ['fall', 'Only falls'], ['none', 'No snow']]],
+      ['New Year fireworks', 'fw', [['once', 'Once, when the page opens'], ['none', 'No fireworks']]],
+      ['New Year line on the cover', 'chip', [['chip', 'Small chip: Start 2027 abroad'], ['none', 'Nothing']]],
+      ['Your site mode', 'mode', [['dark', 'Dark'], ['light', 'Light']], 'two']],
+    serv: [['The empty sixth place', 'card', [['same', 'Greeting card in your card style'], ['red', 'Greeting card in Christmas red'], ['none', 'Leave it empty']]],
+      ['Service cards', 'caps', [['snow', 'A little snow on each card'], ['none', 'Nothing']]]],
+    foot: [['Before the footer', 'foot', [['both', 'Greeting line and snow on the footer'], ['line', 'Only the greeting line'], ['snow', 'Only snow on the footer'], ['none', 'Nothing']]]]
+  };
+  var HAT = '<svg class="CLS" viewBox="0 0 42 36" aria-hidden="true"><path d="M6 27 C7 13 17 3 31 6 C36 7 38 11 37 15 C33 10 28 12 27 18 C26 22 28 25 30 27 Z" fill="#E8202E" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/><rect x="2.5" y="24" width="31" height="9" rx="4.5" fill="#fff"/><circle cx="37" cy="16" r="4.6" fill="#fff"/></svg>';
+  function hat(cls, style) { return HAT.replace('CLS', cls).replace('<svg ', '<svg ' + (style ? 'style="' + style + '" ' : '')); }
+  function deer(x, y, lead) { var c = '#E3B079', o = ' stroke="#FFF3D6" stroke-width=".7"', leg = ' fill="none" stroke="' + c + '" stroke-width="2.2" stroke-linecap="round"';
+    return '<g transform="translate(' + x + ' ' + y + ')"><path class="la" d="M11 25 L7.5 34"' + leg + '/><path class="lb" d="M13 25 L15.5 34"' + leg + '/><path class="lb" d="M23 25 L20.5 34"' + leg + '/><path class="la" d="M25 25 L28 34"' + leg + '/><path d="M7.5 20 L4.6 17.4" stroke="#FFF3D6" stroke-width="1.8" stroke-linecap="round"/><ellipse cx="18" cy="22" rx="11" ry="5.2" fill="' + c + '"' + o + '/><path d="M26 20 C28 16 30 13 32 11 C34 9.5 37.5 10 39 12 L41 13.6 C41.6 14.6 40.6 15.6 39.4 15.4 L35.5 15 C34 18 32 22 28 24Z" fill="' + c + '"' + o + '/><path d="M33 10.5 C32 7 33 5 35 3.2 M33.3 7.4 L30.4 5.4 M34 5.2 L36.8 5.6" fill="none" stroke="#FFE9A8" stroke-width="1.1" stroke-linecap="round"/><path d="M27 18.6 L28.4 24.6" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/><circle cx="28.6" cy="25.2" r="1.2" fill="#F2C14E"/><circle cx="36.4" cy="12.4" r=".65" fill="#2b1a0c"/><circle cx="41" cy="14.3" r="' + (lead ? 1.7 : 1.2) + '" fill="' + (lead ? '#FF4B3E' : '#2b1a0c') + '"' + (lead ? ' stroke="#fff" stroke-width=".4"' : '') + '/></g>'; }
+  var SLEIGH = '<svg viewBox="0 0 152 40" aria-hidden="true"><path d="M38.5 17 C52 21 60 21 88 21 M38.5 17 C60 23 96 22 133 19" fill="none" stroke="#FFE9A8" stroke-width=".8"/>' + deer(62, 2, false) + deer(106, 0, true)
+    + '<path d="M3 37 H40 C46 37 49 33 49 28" fill="none" stroke="#FFE9A8" stroke-width="2" stroke-linecap="round"/><path d="M12 37 V31 M34 37 V31" stroke="#FFE9A8" stroke-width="1.6"/><path d="M8 16 C3 9 9 2 16 5 C21 7.5 21 14 18 19 Z" fill="#1E7A4C" stroke="#FFF3D6" stroke-width=".7"/><circle cx="15.6" cy="5.2" r="1.3" fill="#FFE9A8"/>'
+    + '<path d="M20 23 C19 15 22 11 27 11 C32 11 35 15 34 23 Z" fill="#A30F19" stroke="#fff" stroke-width=".9"/><path d="M27 11.5 V23" stroke="#fff" stroke-width="1.5"/><path d="M30 15 L38 17" stroke="#fff" stroke-width="4.6" stroke-linecap="round"/><path d="M30 15 L37.4 16.9" stroke="#A30F19" stroke-width="3" stroke-linecap="round"/><circle cx="38.6" cy="17.1" r="1.7" fill="#fff"/>'
+    + '<path d="M5 24 C3 16 7 12 12 14 C13 20 14 22 18 22 H36 C41 22 43 18 43 12 C49 15 49 28 40 31 H12 C8 31 6 28 5 24Z" fill="#F2C14E" stroke="#FFF3D6" stroke-width=".8"/><path d="M10 27 H40" stroke="#C98A1B" stroke-width="1.4" stroke-linecap="round"/>'
+    + '<circle cx="28" cy="7.5" r="3.7" fill="#F6C9A8"/><path d="M24.4 7.6 C24.2 13.4 32 13.4 31.7 7.6 C30 9.8 26.2 9.8 24.4 7.6Z" fill="#fff"/><circle cx="29.6" cy="6.9" r=".55" fill="#3b2a1a"/><path d="M25 3.4 C22 2 19.6 3 18.6 5.2" fill="none" stroke="#E8202E" stroke-width="2.6" stroke-linecap="round"/><path d="M24.4 5.5 C25.4 .8 30.6 .4 32 5.2 Z" fill="#E8202E" stroke="#fff" stroke-width=".7"/><circle cx="18.2" cy="5.7" r="1.8" fill="#fff"/><path d="M24.2 5.7 H32.3" stroke="#fff" stroke-width="2.1" stroke-linecap="round"/></svg>';
+  var LEAF = 'M0 0 C2 -3 4 -5 6 -6 C7 -4.5 8.5 -4.5 10 -7 C11.5 -4.5 13.5 -4.5 15 -6 C17 -4.5 19.5 -2.5 22 0 C19.5 2.5 17 4.5 15 6 C13.5 4.5 11.5 4.5 10 7 C8.5 4.5 7 4.5 6 6 C4 5 2 3 0 0 Z';
+  function holly(w, flip) { var g = '#2E9E68', d = '#1B6E48'; return '<svg class="holly" style="width:' + w + 'px;height:' + (w * .62).toFixed(1) + 'px' + (flip ? ';transform:scaleX(-1)' : '') + '" viewBox="-25 -15 50 31" aria-hidden="true"><g transform="rotate(-22) translate(2 0)"><path d="' + LEAF + '" fill="' + g + '"/><path d="M1 0 H20" stroke="' + d + '" stroke-width=".9" fill="none"/></g><g transform="rotate(198) translate(2 0)"><path d="' + LEAF + '" fill="' + g + '"/><path d="M1 0 H20" stroke="' + d + '" stroke-width=".9" fill="none"/></g><circle cx="-1.5" cy="3.5" r="3.4" fill="#D51C26"/><circle cx="3.6" cy="-.6" r="3.4" fill="#E8202E"/><circle cx="-2.6" cy="-2.8" r="3.2" fill="#C5161F"/><circle cx="2.6" cy="-1.7" r=".9" fill="#fff" opacity=".85"/><circle cx="-2.4" cy="2.4" r=".8" fill="#fff" opacity=".7"/></svg>'; }
+  /* snow caps: one smooth closed shape from an upper and a lower edge */
+  function nz(i, sd) { return .5 + .25 * Math.sin(i * .9 + sd) + .15 * Math.sin(i * 2.1 + sd * 2.3) + .1 * Math.sin(i * 4.3 + sd * 5.1); }
+  function blob(top, bot) { var p = top.concat(bot.reverse()), n = p.length, m = function (a, b) { return ((a[0] + b[0]) / 2).toFixed(1) + ' ' + ((a[1] + b[1]) / 2).toFixed(1); }, d = 'M' + m(p[n - 1], p[0]); for (var i = 0; i < n; i++) d += 'Q' + p[i][0].toFixed(1) + ' ' + p[i][1].toFixed(1) + ' ' + m(p[i], p[(i + 1) % n]); return '<path d="' + d + 'Z"/>'; }
+  function edgeCap(x0, x1, y, up, down, sd, taper) { var n = Math.max(8, Math.round((x1 - x0) / 13)), top = [], bot = []; for (var i = 0; i <= n; i++) { var t = i / n, x = x0 + (x1 - x0) * t, e = Math.min(t, 1 - t) * (x1 - x0), tp = taper ? Math.sqrt(Math.min(1, e / taper)) : 1; top.push([x, y - up * tp * (.4 + .6 * nz(i, sd))]); bot.push([x, y + down * tp * (.3 + .7 * nz(i * 1.7, sd + 3))]); } return blob(top, bot); }
+  function caps(paths) { return '<svg class="ly caps" viewBox="0 0 1918 994" aria-hidden="true"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#DDE8F5"/></linearGradient></defs>' + paths + '</svg>'; }
+  function words() { var g = GREET[S.words][0], tail = GREET[S.words][1], h = S.hat === 'greet' ? hat('hat') : ''; return '<b class="w"><span class="hh">' + g.charAt(0) + h + '</span>' + g.slice(1) + '</b><i></i><b>' + tail + '</b>'; }
+  /* the bar is on every scrolled view too, because it stays on screen */
+  function bar(withSanta) { var h = '<div class="ly bar ' + S.bar + '"><img class="ml" alt="" src="' + I.m_left + '"><img class="mr" alt="" src="' + I.m_right + '"></div><div class="ly greet">' + words() + '</div>'; if (withSanta && S.santa !== 'none') h += '<div class="ly sclip" id="sclip"><div class="santa" id="santa">' + SLEIGH + '</div></div>'; if (S.hat === 'logo') h += hat('ly lhat', 'left:371px;top:42px'); return h; }
+  function view() { var w = S.w, base = '<img class="base" alt="" src="' + I[w === 'top' ? (S.mode === 'light' ? 'top_l' : 'top_d') : w] + '">'; if (S.z === 'off') return base; var h = base + '<div class="ly pg' + (S.turn === 'turn' ? ' turn' : '') + '">' + bar(w === 'top');
+    if (w === 'top') { if (S.chip === 'chip') h += '<div class="ly chip">START 2027 ABROAD</div>'; if (S.hat === 'head') h += hat('ly whh', 'left:352px;top:249px'); if (S.snow !== 'none' || S.fw !== 'none') h += '<canvas class="ly snc" id="snc" width="1904" height="890"></canvas>'; return h + '</div>'; }
+    if (w === 'serv') { if (S.card !== 'none') { var dots = ''; [[250, 26, 5], [310, 70, 3], [286, 150, 4], [330, 238, 3], [212, 290, 4], [318, 300, 2.5]].forEach(function (d) { dots += '<i style="left:' + d[0] + 'px;top:' + d[1] + 'px;width:' + d[2] * 2 + 'px;height:' + d[2] * 2 + 'px"></i>'; });
+        h += '<div class="ly gc ' + (S.card === 'red' ? 'red' : '') + '"><div class="dots">' + dots + '</div><div class="ic">' + holly(34) + '</div><h4>' + GREET[S.words][0] + '</h4><div class="sb">' + cap(GREET[S.words][1]) + '</div><p>Thank you for trusting us with your plans this year. We wish you and your family health, joy and success in the new year.</p><span class="lk">Start your 2027 plan ↗</span></div>'; }
+      if (S.caps === 'snow') { var p = '', n = 0; [[376, 743], [768, 1135], [1160, 1527]].forEach(function (c) { [162, 527].forEach(function (y) { n++; if (n === 6 && S.card === 'none') return; p += edgeCap(c[0] + 12, c[1] - 12, y, 6, 4.5, n * 2.3 + 1, 22); }); }); h += caps(p); } return h + '</div>'; }
+    if (S.foot === 'both' || S.foot === 'line') h += '<div class="ly gl"><s></s>' + holly(30) + '<span><em>' + GREET[S.words][0] + '</em> ' + GREET[S.words][1] + '</span>' + holly(30, true) + '<s></s></div>';
+    if (S.foot === 'both' || S.foot === 'snow') h += caps(edgeCap(-30, 1934, 516, 7, 12, 4, 0)); return h + '</div>'; }
+  /* ---------- snowfall that lands and collects, and the New Year fireworks, on one canvas ---------- */
+  var RAF = 0;
+  function startScene() { cancelAnimationFrame(RAF); var cv = $('snc'); if (!cv) return; var ctx = cv.getContext('2d'), W = 1904, H = 890, N = S.snow === 'none' ? 0 : 95, T = 26, STEP = 4, settle = S.snow === 'settle';
+    function noise(i, sd) { return .5 + .25 * Math.sin(i * .045 + sd) + .15 * Math.sin(i * .11 + sd * 2.3) + .1 * Math.sin(i * .23 + sd * 5.1); }
+    function surf(x0, x1, y, max, taper, sd, sig) { var n = Math.ceil((x1 - x0) / STEP), mx = new Float32Array(n), area = 0; for (var i = 0; i < n; i++) { var e = Math.min(i, n - 1 - i) * STEP, tp = taper ? Math.min(1, e / taper) : 1; mx[i] = max * (.5 + .5 * noise(i, sd)) * Math.sqrt(tp); area += mx[i]; } return { x0: x0, x1: x1, y: y, n: n, mx: mx, t: new Float32Array(n), h: new Float32Array(n), area: area, sig: sig, gain: 0 }; }
+    /* where snow may rest: the top of the route card, of the two buttons and of the small "100%" box (y is inside the canvas, which starts 104 below the top) */
+    var SF = []; if (settle) [[1024, 1510, 193, 9, 36, 2, 3], [388, 586, 626, 5, 18, 4, 2], [622, 880, 626, 5, 18, 6, 2]].forEach(function (a) { SF.push(surf(a[0], a[1], a[2], a[3], a[4], a[5], a[6])); });
+    var rate = N * 62 / H; SF.forEach(function (f) { var land = rate * (f.x1 - f.x0) / W * T; f.gain = f.area / Math.max(1, land) / (f.sig * 2.507); });
+    function mk(top) { var z = Math.random(), r = z < .5 ? rnd(.8, 1.5) : z < .88 ? rnd(1.5, 2.5) : rnd(2.8, 4.4); return { x: rnd(-40, W + 40), y: top ? rnd(-60, -5) : rnd(-60, H), r: r, vy: 24 + r * 19 + rnd(-6, 10), ph: rnd(0, 6.283), sw: rnd(8, 26), a: r > 2.8 ? rnd(.35, .55) : rnd(.55, .9) }; }
+    var F = []; for (var i = 0; i < N; i++) F.push(mk(false));
+    function landOn(f, x, r) { var c = (x - f.x0) / STEP, s2 = f.sig, lo = Math.max(0, Math.floor(c - s2 * 3)), hi = Math.min(f.n - 1, Math.ceil(c + s2 * 3)), g = f.gain * (.7 + r * .2); for (var j = lo; j <= hi; j++) { var d = (j - c) / s2; f.t[j] = Math.min(f.mx[j], f.t[j] + g * Math.exp(-.5 * d * d)); } }
+    function relax(f) { for (var j = 0; j < f.n - 1; j++) { var d = f.t[j] - f.t[j + 1]; if (d > 1.6) { var m = (d - 1.6) * .2; f.t[j] -= m; f.t[j + 1] = Math.min(f.mx[j + 1], f.t[j + 1] + m); } else if (d < -1.6) { var m2 = (-d - 1.6) * .2; f.t[j + 1] -= m2; f.t[j] = Math.min(f.mx[j], f.t[j] + m2); } } }
+    function pile(f) { var grd = ctx.createLinearGradient(0, f.y - 14, 0, f.y); grd.addColorStop(0, '#FFFFFF'); grd.addColorStop(1, '#DDE8F5'); ctx.beginPath(); ctx.moveTo(f.x0, f.y + 1); for (var j = 0; j < f.n; j++) ctx.lineTo(f.x0 + j * STEP + STEP / 2, f.y - f.h[j]); ctx.lineTo(f.x1, f.y + 1); ctx.closePath(); ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = 5; ctx.shadowOffsetY = -1; ctx.fillStyle = grd; ctx.fill(); ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0; }
+    if (RM) { SF.forEach(function (f) { for (var j = 0; j < f.n; j++) f.h[j] = f.mx[j]; }); ctx.clearRect(0, 0, W, H); SF.forEach(pile); return; }
+    /* fireworks: three soft gold bursts, one time */
+    var COL = ['#F6D27A', '#E2BD55', '#FFFFFF', '#FF8A7A'], FW = []; if (S.fw === 'once') [[1096, 96, .5, 88], [1352, 84, 1.15, 104], [1650, 214, 1.8, 84]].forEach(function (b) { var ps = [], n = 46; for (var i = 0; i < n; i++) { var a = i / n * 6.283 + rnd(-.06, .06), sp = b[3] * rnd(.5, 1); ps.push({ dx: Math.cos(a) * sp, dy: Math.sin(a) * sp, c: COL[i % 4 === 3 ? 3 : i % 4], w: rnd(1.2, 2.2) }); } FW.push({ x: b[0], y: b[1], t0: b[2], ps: ps }); });
+    function fireworks(time) { var live = false; ctx.lineCap = 'round'; FW.forEach(function (b) { var t = time - b.t0; if (t < -.45) { live = true; return; } if (t < 0) { live = true; var u = 1 + t / .45, y1 = b.y + 150 * (1 - u), y0 = y1 + 34; ctx.globalAlpha = .7; ctx.strokeStyle = '#F6D27A'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(b.x, y0); ctx.lineTo(b.x, y1); ctx.stroke(); return; } if (t > 1.7) return; live = true; var e = 1 - Math.pow(1 - Math.min(1, t / 1.1), 3), e0 = 1 - Math.pow(1 - Math.min(1, Math.max(0, t - .12) / 1.1), 3), fade = Math.pow(1 - t / 1.7, 1.4), g = 34 * t * t, g0 = 34 * Math.max(0, t - .12) * Math.max(0, t - .12);
+        b.ps.forEach(function (p) { ctx.globalAlpha = fade; ctx.strokeStyle = p.c; ctx.lineWidth = p.w; ctx.beginPath(); ctx.moveTo(b.x + p.dx * e0, b.y + p.dy * e0 + g0); ctx.lineTo(b.x + p.dx * e, b.y + p.dy * e + g); ctx.stroke(); }); }); ctx.globalAlpha = 1; return live; }
+    var last = performance.now(), time = 0;
+    function frame(now) { var dt = Math.min(.05, (now - last) / 1000); last = now; time += dt; ctx.clearRect(0, 0, W, H); var fwLive = FW.length ? fireworks(time) : false;
+      for (var i = 0; i < F.length; i++) { var p = F[i], py = p.y; p.y += p.vy * dt; p.x += Math.sin(time * .8 + p.ph) * p.sw * dt + 6 * dt; var landed = false;
+        for (var k = 0; k < SF.length && !landed; k++) { var f = SF[k]; if (p.x < f.x0 || p.x >= f.x1) continue; var c = Math.min(f.n - 1, Math.max(0, Math.floor((p.x - f.x0) / STEP))), top = f.y - f.h[c]; if (py <= top && p.y >= top && f.t[c] < f.mx[c] - .2) { landOn(f, p.x, p.r); landed = true; } }
+        if (landed || p.y > H + 10 || p.x > W + 60) { F[i] = mk(true); continue; }
+        ctx.globalAlpha = p.a * Math.max(0, Math.min(1, (H - p.y) / 90)); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill(); }
+      ctx.globalAlpha = 1; SF.forEach(function (f) { relax(f); for (var j = 0; j < f.n; j++) f.h[j] += (f.t[j] - f.h[j]) * Math.min(1, dt * 2.5); pile(f); });
+      if (N || fwLive) RAF = requestAnimationFrame(frame); }
+    RAF = requestAnimationFrame(frame); }
+  var ST = 0;
+  function startSanta() { clearTimeout(ST); var el = $('santa'); if (!el) return; var site = $('site'), sr = site.getBoundingClientRect(), W = 1904, k = sr.width / 1918, w = 106, dur = 15, from = -(w + 34), to = W + 12; el.classList.remove('still'); el.style.animation = 'none'; el.style.setProperty('--from', from + 'px'); void el.offsetWidth;
+    var X = function (v) { return (v - sr.left) / k; }, gr = document.createRange(); gr.selectNodeContents(site.querySelector('.greet')); var gb = gr.getBoundingClientRect(), g0 = X(gb.left) - 14, g1 = X(gb.right) + 6; if (S.turn === 'turn') g1 = Math.max(g1, 1190);
+    var blocks = [[g0, g1], [1206, 1534]], st = ['#000 0'], Fd = 16; blocks.forEach(function (c) { st.push('#000 ' + (c[0] - Fd).toFixed(0) + 'px', 'transparent ' + c[0].toFixed(0) + 'px', 'transparent ' + c[1].toFixed(0) + 'px', '#000 ' + (c[1] + Fd).toFixed(0) + 'px'); }); var mask = 'linear-gradient(90deg, ' + st.join(', ') + ')', sc = $('sclip'); sc.style.webkitMaskImage = mask; sc.style.maskImage = mask;
+    if (RM) { var x = Math.round(g1 + 40); el.style.transform = 'translateX(' + x + 'px)'; el.classList.add('still'); return; }
+    el.style.setProperty('--to', to + 'px'); el.style.animation = 'sfly ' + dur + 's linear 1 both'; if (S.santa === 'rep') ST = setTimeout(startSanta, 30000); }
+  /* ---------- words ---------- */
+  var NAME = { bar: 'Thin top bar', words: 'Greeting words', turn: 'Your own line in the bar', hat: 'Santa hat', santa: 'Santa in the bar', snow: 'Snow on the cover', fw: 'New Year fireworks', chip: 'New Year line on the cover', card: 'Empty sixth place in services', caps: 'Service cards', foot: 'Before the footer' };
+  function label(key, v) { var out = v; Object.keys(CTL).forEach(function (w) { CTL[w].forEach(function (g) { if (g[1] === key) g[2].forEach(function (o) { if (o[0] === v) out = o[1]; }); }); }); return out; }
+  function mine() { var h = ''; Object.keys(NAME).forEach(function (key) { var v = S[key]; h += '<li class="' + (v === 'none' ? 'no' : '') + '"><b>' + NAME[key] + ':</b> ' + label(key, v) + '</li>'; }); $('mine').innerHTML = h; }
+  function say() { if (S.z === 'off') return '<b>Without.</b> This is the place as it is today.'; var w = S.w;
+    if (w === 'top') return '<b>Top of the home page.</b> The thin top bar carries the greeting' + (S.hat === 'greet' ? ', with a tiny Santa hat on its first letter' : '') + '. Your phone number and email stay where they are.' + (S.turn === 'turn' ? ' The greeting and your own line take turns every few seconds.' : ' Your own line comes back when the season ends.') + (S.santa !== 'none' ? ' Santa flies along the bar and passes behind the words, so nothing is covered.' : '') + (S.snow !== 'none' ? ' Light snow falls over the cover' + (S.snow === 'settle' ? ' and slowly settles on the route card and on the two buttons' : '') + '.' : '') + (S.fw === 'once' ? ' For New Year, three soft gold fireworks open once when the page loads, then stop.' : '') + (S.chip === 'chip' ? ' One small gold chip beside yours says "Start 2027 abroad".' : '') + ' Your heading, map, buttons and menu are not changed.' + (S.mode === 'light' ? ' This is your light mode: the same touches work on it.' : '');
+    if (w === 'serv') return '<b>Service cards.</b> Today the sixth place is empty. A greeting card in the same card style fills it. It is a greeting only, with no offer, so it promises nothing, and its link opens your Free Assessment. A little snow rests on top of each card. When the season ends the place is empty again.';
+    return '<b>Before the footer.</b> One quiet greeting line sits in the empty space between the "Ready to start" box and the footer, and a little snow rests along the top edge of the footer. This shows on every page that has the footer.'; }
+  function controls() { var h = ''; CTL[S.w].forEach(function (g) { h += '<div class="lab">' + g[0] + '</div><div class="opts' + (g[3] ? ' two' : '') + '" data-k="' + g[1] + '">'; g[2].forEach(function (o) { h += '<button type="button" data-v="' + o[0] + '" aria-pressed="' + (S[g[1]] === o[0]) + '">' + o[1] + (PICK[g[1]] === o[0] ? '<span class="pick">final</span>' : '') + '</button>'; }); h += '</div>'; }); $('dyn').innerHTML = h; }
+  function press(id, v) { Array.prototype.forEach.call($(id).querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === v)); }); }
+  function fit() { var st = $('stage'), site = $('site'), k; if (S.v === 'real') { st.style.overflowX = 'auto'; site.style.transform = ''; st.style.height = ''; return; } st.style.overflowX = 'hidden'; k = Math.min(1, st.clientWidth / 1918); site.style.transform = 'scale(' + k + ')'; st.style.height = Math.ceil(994 * k) + 'px'; }
+  function render() { cancelAnimationFrame(RAF); clearTimeout(ST); $('site').innerHTML = view(); press('ow', S.w); press('oz', S.z); press('ov', S.v); controls(); fit(); $('say').innerHTML = say(); mine(); var sc = !!$('snc'); $('again').hidden = !sc; if (sc) startScene(); $('sagain').hidden = !$('santa'); startSanta(); }
+  [['ow', 'w'], ['oz', 'z'], ['ov', 'v']].forEach(function (p) { $(p[0]).addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; S[p[1]] = b.getAttribute('data-v'); if (p[0] === 'ow') S.z = 'on'; render(); }); });
+  $('dyn').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; S[b.parentNode.getAttribute('data-k')] = b.getAttribute('data-v'); S.z = 'on'; render(); });
+  $('again').addEventListener('click', startScene); $('sagain').addEventListener('click', startSanta); $('reset').addEventListener('click', function () { for (var k in PICK) S[k] = PICK[k]; S.mode = 'dark'; S.z = 'on'; render(); });
+  window.addEventListener('resize', fit); render();
+})();
+</script>

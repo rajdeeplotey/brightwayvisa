@@ -24,7 +24,8 @@ config.
 
    `RESEND_FROM_EMAIL` must be on your verified domain (or `onboarding@resend.dev`).
 
-Restart `npm run dev` after editing env. Submissions now arrive at
+Restart `npm run dev` after editing env. In production, set the same three
+variables in the Hostinger panel instead (see `DEPLOY_HOSTINGER.md`). Submissions now arrive at
 `ASSESSMENT_TO_EMAIL`, with the applicant's email set as **reply-to** so you
 can respond directly.
 

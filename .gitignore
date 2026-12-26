@@ -27,8 +27,11 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# cloudflare / opennext
+# legacy cloudflare output / local secrets (no longer used)
 /.open-next/
 /.wrangler/
 .dev.vars
 cloudflare-env.d.ts
+
+# deployment bundles
+*.zip
