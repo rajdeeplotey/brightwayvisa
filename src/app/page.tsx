@@ -81,7 +81,7 @@ export default function HomePage() {
             description="Whether you plan to study, work, visit or settle abroad, our consultants guide you through every step of the process."
           />
           <div className="mt-14">
-            <ServicesGrid />
+            <ServicesGrid festive />
           </div>
         </div>
       </section>
