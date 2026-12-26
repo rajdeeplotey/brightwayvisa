@@ -9,11 +9,16 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/layout/logo";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
+import { SEASON } from "@/config/season";
+import { useSeason } from "@/components/season/use-season";
+import { BarGreeting, BarSanta } from "@/components/season/top-bar";
 
 export function SiteHeader() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = React.useState(false);
   const [open, setOpen] = React.useState(false);
+  const season = useSeason();
+  const festiveBar = season !== "off" && SEASON.greeting !== "";
 
   React.useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -28,10 +33,27 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40">
       {/* Quiet navy announcement strip — replaces the old red marquee. */}
-      <div className="hidden bg-navy-800 text-white/80 lg:block">
+      <div
+        className={cn(
+          "hidden bg-navy-800 text-white/80 lg:block",
+          festiveBar && "season-bar"
+        )}
+      >
+        <BarSanta />
         <div className="container flex h-9 items-center justify-between text-[13px]">
-          <p className="truncate pr-6 text-white/70">{SITE.announcement}</p>
-          <div className="flex shrink-0 items-center gap-5">
+          {festiveBar ? <BarGreeting /> : null}
+          {festiveBar && season === "on" ? null : (
+            <p
+              data-santa-avoid
+              className={cn(
+                "truncate pr-6 text-white/70",
+                festiveBar && "season-swap"
+              )}
+            >
+              {SITE.announcement}
+            </p>
+          )}
+          <div data-santa-avoid className="flex shrink-0 items-center gap-5">
             <a
               href={SITE.phoneHref}
               className="inline-flex items-center gap-1.5 transition-colors hover:text-gold-200"
