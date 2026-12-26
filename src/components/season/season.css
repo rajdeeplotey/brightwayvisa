@@ -8,6 +8,7 @@ html[data-season] .season-swap {
 
 /* ── Thin top bar ───────────────────────────────────────────────────────── */
 html[data-season] .season-bar {
+  display: block; /* phones and tablets have no bar outside the season */
   position: relative;
   z-index: 1; /* its shadow falls on the menu bar below */
   color: #fff;
@@ -84,6 +85,18 @@ html[data-season] .season-bar {
 }
 .season-santa .lb {
   animation-direction: alternate-reverse;
+}
+/* Phones: the short greeting, so Santa has open sky on both sides of it. */
+@media (max-width: 639.98px) {
+  .season-greeting i,
+  .season-greeting span {
+    display: none;
+  }
+  .season-santa {
+    top: calc(50% - 11px);
+    width: 84px;
+    height: 22px;
+  }
 }
 @keyframes season-fly {
   from {

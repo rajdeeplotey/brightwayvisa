@@ -47,9 +47,10 @@ function Flight() {
       const stops = ["#000 0"];
       bar.querySelectorAll("[data-santa-avoid]").forEach((words) => {
         // The hat pokes out of the greeting, so take the outermost edges.
-        const rects = [words, ...words.querySelectorAll("*")].map((n) =>
-          n.getBoundingClientRect()
-        );
+        const rects = [words, ...words.querySelectorAll("*")]
+          .map((n) => n.getBoundingClientRect())
+          .filter((r) => r.width > 0); // hidden on this screen
+        if (!rects.length) return;
         const from = Math.min(...rects.map((r) => r.left)) - box.left;
         const to = Math.max(...rects.map((r) => r.right)) - box.left;
         stops.push(

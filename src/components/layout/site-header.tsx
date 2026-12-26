@@ -41,7 +41,7 @@ export function SiteHeader() {
         )}
       >
         <BarSanta />
-        <div className="container flex h-9 items-center justify-between text-[13px]">
+        <div className="container flex h-9 items-center justify-center text-[13px] lg:justify-between">
           {festiveBar ? <BarGreeting /> : null}
           {festiveBar && season === "on" ? null : (
             <p
@@ -54,7 +54,10 @@ export function SiteHeader() {
               {SITE.announcement}
             </p>
           )}
-          <div data-santa-avoid className="flex shrink-0 items-center gap-5">
+          <div
+            data-santa-avoid
+            className="hidden shrink-0 items-center gap-5 lg:flex"
+          >
             <a
               href={SITE.phoneHref}
               className="inline-flex items-center gap-1.5 transition-colors hover:text-gold-200"
