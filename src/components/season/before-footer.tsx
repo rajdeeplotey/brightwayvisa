@@ -19,6 +19,7 @@ const italic = Fraunces({
  * into the empty space under the CTA band when the page ends with one.
  */
 export function BeforeFooter() {
+  if (!SEASON.on) return null;
   return (
     <SeasonOnly>
       {SEASON.footerLine && SEASON.greeting ? (

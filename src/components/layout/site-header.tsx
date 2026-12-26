@@ -36,6 +36,7 @@ export function SiteHeader() {
       <div
         className={cn(
           "hidden bg-navy-800 text-white/80 lg:block",
+          season !== "off" && "relative",
           festiveBar && "season-bar"
         )}
       >

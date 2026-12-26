@@ -86,6 +86,7 @@ function Card({
 
 /** `festive` adds the New Year touches (home page only, in season only). */
 export function ServicesGrid({ festive = false }: { festive?: boolean }) {
+  const season = festive && SEASON.on;
   const count = VISA_CATEGORIES.length;
   return (
     <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -103,11 +104,11 @@ export function ServicesGrid({ festive = false }: { festive?: boolean }) {
             linkText="Read More"
             linkLabel={`Read more about ${c.title}`}
           >
-            {festive ? <CardSnow index={i} /> : null}
+            {season ? <CardSnow index={i} /> : null}
           </Card>
         );
       })}
-      {festive && SEASON.greetingCard && SEASON.greeting ? (
+      {season && SEASON.greetingCard && SEASON.greeting ? (
         <SeasonOnly>
           <GreetingCard index={count} />
         </SeasonOnly>

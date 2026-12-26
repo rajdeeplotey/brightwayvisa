@@ -240,9 +240,9 @@ function startScene(canvas: HTMLCanvasElement) {
   }
 
   function frame(now: number) {
-    const dt = Math.min(0.05, (now - last) / 1000);
+    const passed = (now - last) / 1000;
     last = now;
-    time += dt;
+    time += passed; // real time, so the fireworks end on time on slow devices
     if (fireworksDue) {
       fireworksDue = false;
       bursts = makeBursts(w);
@@ -250,7 +250,7 @@ function startScene(canvas: HTMLCanvasElement) {
     }
     ctx!.clearRect(0, 0, w, h);
     if (!drawFireworks()) bursts = null;
-    drawSnow(dt);
+    drawSnow(Math.min(0.05, passed));
     ctx!.globalAlpha = 1;
     raf = flakes.length || bursts ? requestAnimationFrame(frame) : 0;
   }

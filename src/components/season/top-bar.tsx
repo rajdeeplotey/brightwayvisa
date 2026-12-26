@@ -16,7 +16,7 @@ export function BarGreeting() {
       </b>
       {SEASON.greetingTail ? (
         <>
-          <i aria-hidden />
+          <i aria-hidden />{" "}
           <span>{SEASON.greetingTail}</span>
         </>
       ) : null}
